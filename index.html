@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#06152f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="JARVIS">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <title>J.A.R.V.I.S.</title>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand"><span class="status-dot"></span> J.A.R.V.I.S. <small>PERSONAL ASSISTANT</small></div>
+      <button id="soundToggle" class="icon-btn" aria-label="Sprache umschalten">🔊</button>
+    </header>
+
+    <section class="hero" aria-label="JARVIS">
+      <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
+      <div class="core"><div class="core-inner">J.A.R.V.I.S.</div></div>
+      <div class="hero-caption" id="status">SYSTEM BEREIT</div>
+    </section>
+
+    <section class="conversation">
+      <div class="assistant-line"><span class="mini-dot"></span><div><b>JARVIS</b><p id="reply">Guten Tag. Ich bin bereit. Was kann ich für dich tun?</p></div></div>
+      <div id="visual" class="visual hidden" aria-live="polite"></div>
+    </section>
+
+    <section class="quick-actions">
+      <button data-command="Zeig mir den Globus">🌍 <span>Globus</span></button>
+      <button data-command="Wie spät ist es?">◷ <span>Uhrzeit</span></button>
+      <button data-command="Zeig mir das Sonnensystem">🪐 <span>Weltraum</span></button>
+      <button data-command="Wie ist das Wetter?">☀️ <span>Wetter</span></button>
+    </section>
+
+    <form id="commandForm" class="composer">
+      <input id="command" autocomplete="off" placeholder="Frag JARVIS etwas …" aria-label="Nachricht an JARVIS">
+      <button type="button" id="mic" class="mic" aria-label="Sprechen">🎙</button>
+      <button type="submit" class="send" aria-label="Senden">➤</button>
+    </form>
+    <p class="hint" id="hint">Tippe eine Frage oder nutze das Mikrofon.</p>
+    <footer>JARVIS DEMO · Läuft lokal im Browser</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

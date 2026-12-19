@@ -1,0 +1,32 @@
+JARVIS – iPhone Web-App (kostenloser Prototyp)
+
+INHALT
+- index.html: App-Oberfläche
+- style.css: dunkelblaues Design und leuchtende Kreise
+- app.js: Sprach-/Textsteuerung und Demo-Anzeigen
+- manifest.json + sw.js: PWA-Installation und Offline-Grundgerüst
+- icon.svg: App-Symbol
+
+WICHTIG
+Dies ist ein kostenloser, lokaler Prototyp – noch kein vollwertiges KI-System.
+Er zeigt Globus, Sonnensystem, Uhrzeit und Datum. Die Wetteranzeige ist vorbereitet.
+Für freie KI-Antworten und echte aktuelle Recherche muss später ein KI-/Datenanbieter
+angebunden werden. Kostenlose Kontingente können sich ändern; niemals API-Schlüssel
+in öffentlich bereitgestellten Frontend-Dateien speichern.
+
+INSTALLATION AUF DEM IPHONE
+1. Dateien auf einen HTTPS-Webhost laden (z.B. GitHub Pages).
+2. Die veröffentlichte HTTPS-Adresse in Safari öffnen.
+3. Teilen -> Zum Home-Bildschirm.
+4. Namen JARVIS bestätigen und hinzufügen.
+5. App vom Home-Bildschirm starten.
+
+MIKROFON
+Spracherkennung hängt von iOS-/Safari-Unterstützung und Berechtigungen ab.
+Wenn das Mikrofon nicht funktioniert, die Frage eintippen. Die Sprachausgabe
+verwendet die Browser-Sprachsynthese, sofern verfügbar.
+
+HEY JARVIS
+Eine normale Web-App kann auf iOS nicht dauerhaft im Hintergrund auf ein eigenes
+Aktivierungswort lauschen. Ein iOS-Sprachkurzbefehl kann als Umweg dienen, aber
+öffnet nicht garantiert direkt einen aktiven Mikrofon-Dialog.

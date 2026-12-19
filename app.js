@@ -1,0 +1,21 @@
+const $=s=>document.querySelector(s);
+const reply=$("#reply"), visual=$("#visual"), status=$("#status"), input=$("#command"), hint=$("#hint");
+let speechOn=true;
+function say(text){if(speechOn&&"speechSynthesis"in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="de-DE";speechSynthesis.speak(u)}}
+function respond(text,html=""){reply.textContent=text;visual.innerHTML=html;visual.classList.toggle("hidden",!html);status.textContent="ANTWORT BEREIT";say(text)}
+function run(raw){const q=raw.toLowerCase().trim();if(!q)return;
+ if(q.includes("globus")||q.includes("erde")){respond("Hier ist der Globus. Du kannst ihn als interaktive Anzeige später weiter ausbauen.",'<h3>GLOBUS · ERDE</h3><div class="globe-wrap"><div class="globe"></div></div><p>Unser Planet Erde – eine schematische Darstellung.</p>')}
+ else if(q.includes("sonnensystem")||q.includes("planet")){respond("Hier ist eine schematische Ansicht unseres Sonnensystems.",'<h3>SONNENSYSTEM</h3><div class="planet-row"><span class="planet"></span><span class="planet"></span><span class="planet"></span><span class="planet"></span></div><p>Eine vereinfachte Planetendarstellung. Für echte astronomische Daten kann später eine Datenquelle ergänzt werden.</p>')}
+ else if(q.includes("zeit")||q.includes("uhr")){const d=new Date();respond("Es ist "+d.toLocaleTimeString("de-AT",{hour:"2-digit",minute:"2-digit"})+".",'<h3>LOKALZEIT</h3><div class="data-big">'+d.toLocaleTimeString("de-AT",{hour:"2-digit",minute:"2-digit",second:"2-digit"})+'</div><p>'+d.toLocaleDateString("de-AT",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+'</p>')}
+ else if(q.includes("datum")){const d=new Date();respond("Heute ist "+d.toLocaleDateString("de-AT")+".",'<h3>DATUM</h3><div class="data-big">'+d.toLocaleDateString("de-AT")+'</div>')}
+ else if(q.includes("wetter")){respond("Für eine echte Wettervorhersage brauche ich deinen Standort und eine Wetterdatenquelle. Diese Demo fragt deinen Standort noch nicht ab.",'<h3>WETTER</h3><p>Wettermodul vorbereitet. In der nächsten Ausbaustufe verbinden wir es kostenlos mit einer Wetter-API, mit deiner Zustimmung zur Standortfreigabe.</p>')}
+ else if(q.includes("hilfe")||q.includes("was kannst")){respond("Ich kann in dieser ersten Version den Globus, das Sonnensystem, Uhrzeit und Datum anzeigen. Weitere Fähigkeiten bauen wir Schritt für Schritt ein.",'<h3>FÄHIGKEITEN</h3><p>🌍 Globus · 🪐 Sonnensystem · ◷ Uhrzeit · 📅 Datum · ☀️ Wettermodul (vorbereitet)</p>')}
+ else {respond("Diese erste kostenlose Version hat noch kein verbundenes KI-Gehirn. Ich kann bereits die eingebauten JARVIS-Anzeigen öffnen. Für freie Antworten und aktuelle Recherche müssen wir später einen kostenlosen KI-Dienst oder eine andere Datenquelle anbinden.");}
+}
+$("#commandForm").addEventListener("submit",e=>{e.preventDefault();run(input.value);input.value=""});
+document.querySelectorAll("[data-command]").forEach(b=>b.addEventListener("click",()=>run(b.dataset.command)));
+$("#soundToggle").addEventListener("click",()=>{speechOn=!speechOn;$("#soundToggle").textContent=speechOn?"🔊":"🔇";hint.textContent=speechOn?"Sprachausgabe eingeschaltet.":"Sprachausgabe ausgeschaltet."});
+const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+$("#mic").addEventListener("click",()=>{if(!SpeechRecognition){hint.textContent="Spracherkennung wird von diesem Browser nicht unterstützt. Bitte tippe deine Frage ein.";return;}const r=new SpeechRecognition();r.lang="de-DE";r.interimResults=false;r.onstart=()=>{status.textContent="ICH HÖRE ZU …";hint.textContent="Sprich jetzt.";};r.onerror=()=>{status.textContent="SYSTEM BEREIT";hint.textContent="Mikrofon nicht verfügbar. Prüfe die Browser-Berechtigung oder tippe deine Frage.";};r.onresult=e=>{const t=e.results[0][0].transcript;input.value=t;run(t);input.value="";};r.onend=()=>{if(status.textContent==="ICH HÖRE ZU …")status.textContent="SYSTEM BEREIT";};try{r.start()}catch(e){hint.textContent="Spracherkennung konnte nicht gestartet werden. Bitte erneut versuchen.";}});
+
+if("serviceWorker"in navigator && location.protocol.startsWith("http")){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
